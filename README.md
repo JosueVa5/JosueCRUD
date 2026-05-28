@@ -1,50 +1,34 @@
-# Welcome to your Expo app 👋
+# JosueCRUD - CRUD con API Pública en React Native
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+**Autor:** Josue Vargas  
+**Materia:** Desarrollo de Apps Móviles I  
+**Tecnología:** React Native + Expo Router (SDK 54)
 
-## Get started
+## Descripción
 
-1. Install dependencies
+Aplicación móvil desarrollada en React Native que implementa las operaciones CRUD consumiendo la API pública **Dog CEO API** (https://dog.ceo/api), la cual proporciona información e imágenes de razas de perros.
 
-   ```bash
-   npm install
-   ```
+Dado que la API es de solo lectura, las operaciones de creación, actualización y eliminación se simulan de forma local mediante el manejo de estado con React hooks.
 
-2. Start the app
+## Operaciones implementadas
 
-   ```bash
-   npx expo start
-   ```
+- **Read:** Al cargar la pantalla se realiza una petición GET a la API para obtener 10 razas con sus imágenes, renderizadas en un FlatList.
+- **Create:** Un modal con formulario permite agregar nuevas razas al estado local usando `Date.now()` como ID único.
+- **Update:** Cada elemento tiene un botón de editar que precarga el formulario con los datos actuales y actualiza el registro con `.map()`.
+- **Delete:** Cada elemento tiene un botón de eliminar con confirmación que remueve el registro con `.filter()`.
 
-In the output, you'll find options to open the app in a
+## API utilizada
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+**Dog CEO API** - https://dog.ceo/api
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+- `GET /breeds/list/all` — Lista todas las razas disponibles
+- `GET /breed/{raza}/images/random` — Imagen aleatoria de una raza
 
-## Get a fresh project
-
-When you're ready, run:
+## Cómo ejecutar
 
 ```bash
-npm run reset-project
+npm install
+npx expo start
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
-
-## Learn more
-
-To learn more about developing your project with Expo, look at the following resources:
-
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+Escanea el QR con la app **Expo Go** en tu dispositivo Android o iOS.
